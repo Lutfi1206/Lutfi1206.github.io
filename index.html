@@ -1,25 +1,498 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maybars Mühendislik Çözümleri</title>
-<style>body{font-family:Arial,Helvetica,sans-serif;max-width:720px;margin:0 auto;padding:20px;line-height:1.55;color:#1c1f2a}h1{font-size:22px}h2{font-size:17px;margin-top:22px}li{margin:4px 0}small{color:#666}</style></head><body>
-<h1>Maybars Mühendislik Çözümleri</h1>
-<p>Independent developer of Android apps and games on Google Play.</p>
-<h2>Apps and games</h2>
-<ul>
-<li>Glass Launcher Luft — <a href="https://play.google.com/store/apps/details?id=com.maybars.luftlauncher">Google Play</a></li>
-<li>Glass Home: Luft — <a href="https://play.google.com/store/apps/details?id=com.maybars.glassluft">Google Play</a></li>
-<li>Luft Memories — <a href="https://play.google.com/store/apps/details?id=com.maybars.luftanilar">Google Play</a></li>
-<li>Block Puzzle: Classic 8x8 Game</li>
-<li>Water Sort Puzzle: Color Tubes</li>
-<li>2048 Classic: Number Merge</li>
-</ul>
-<h2>Privacy policies</h2>
-<ul>
-<li><a href="https://lutfi1206.github.io/glass-launcher-luft-privacy/">Glass Launcher Luft / Glass Home: Luft</a></li>
-<li><a href="https://lutfi1206.github.io/glass-launcher-luft-privacy/luft-memories.html">Luft Memories</a></li>
-<li><a href="https://lutfi1206.github.io/glass-launcher-luft-privacy/oyunlar.html">Block Puzzle, Water Sort, 2048</a></li>
-</ul>
-<h2>Contact</h2>
-<p><a href="mailto:maybars1206@gmail.com">maybars1206@gmail.com</a></p>
-<p><small>© 2026 Maybars Mühendislik Çözümleri</small></p>
-</body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maybars Mühendislik Çözümleri — engineering apps and games</title>
+<meta name="description" content="Engineering calculators, home screen apps and puzzle games for Android, built by a process plant engineer.">
+<meta property="og:title" content="Maybars Mühendislik Çözümleri">
+<meta property="og:description" content="Engineering calculators, home screen apps and puzzle games for Android.">
+<meta name="theme-color" content="#06222b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#06222b;      /* control room */
+  --panel:#0b3340;    /* faceplate */
+  --edge:#16505f;
+  --flow:#3fe0d0;     /* process cyan */
+  --alarm:#ffb547;    /* amber */
+  --steam:#e8f3f2;
+  --muted:#8fb2b6;
+  --r-lg:22px; --r-sm:10px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--steam);font:400 17px/1.6 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block}
+:focus-visible{outline:2px solid var(--alarm);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* ---------- top bar ---------- */
+.bar{position:sticky;top:0;z-index:20;background:rgba(6,34,43,.82);backdrop-filter:blur(10px);border-bottom:1px solid rgba(63,224,208,.12)}
+.bar .wrap{display:flex;align-items:center;gap:22px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 21px/1 "Saira Condensed",sans-serif;letter-spacing:.02em}
+.brand svg{width:30px;height:30px}
+.nav{display:flex;gap:22px;margin-left:auto}
+.nav a{text-decoration:none;color:var(--muted);font-weight:500;font-size:15px}
+.nav a:hover{color:var(--steam)}
+.lang{display:flex;border:1px solid var(--edge);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--muted);font:600 13px Figtree,system-ui,sans-serif;padding:6px 11px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--flow);color:var(--ink)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid rgba(63,224,208,.12)}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(900px 500px at 78% 40%,rgba(63,224,208,.14),transparent 60%),
+  radial-gradient(600px 400px at 10% 100%,rgba(255,181,71,.08),transparent 60%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:center;min-height:min(86vh,760px);padding-top:40px;padding-bottom:40px}
+.hero h1{font:800 clamp(48px,6.6vw,96px)/.92 "Saira Condensed",sans-serif;letter-spacing:-.01em;margin:0 0 26px;text-wrap:balance}
+.hero h1 .line{display:block;background:linear-gradient(100deg,var(--steam) 30%,var(--flow) 70%,var(--steam));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s ease-in-out infinite}
+.hero h1 .line:nth-child(2){animation-delay:.35s}
+.hero h1 .line:nth-child(3){animation-delay:.7s}
+@keyframes sheen{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.hero p.lead{font-size:19px;color:var(--muted);max-width:30em;margin:0 0 32px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font:600 16px Figtree,system-ui,sans-serif;padding:13px 22px;border-radius:999px;transition:transform .15s,box-shadow .15s}
+.btn.primary{background:var(--flow);color:var(--ink);box-shadow:0 0 0 0 rgba(63,224,208,.5)}
+.btn.primary:hover{transform:translateY(-1px);box-shadow:0 8px 30px -6px rgba(63,224,208,.55)}
+.btn.ghost{border:1px solid var(--edge);color:var(--steam)}
+.btn.ghost:hover{border-color:var(--flow)}
+.btn svg{width:18px;height:18px}
+
+/* P&ID drawing */
+.pid{width:100%;height:auto;overflow:visible}
+.pid .pipe{fill:none;stroke:var(--edge);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.pid .flow{fill:none;stroke:var(--flow);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:4 22;animation:flow 1.6s linear infinite;filter:drop-shadow(0 0 4px var(--flow))}
+.pid .flow.hot{stroke:var(--alarm);filter:drop-shadow(0 0 4px var(--alarm))}
+.pid .flow.slow{animation-duration:2.6s}
+@keyframes flow{to{stroke-dashoffset:-26}}
+.pid .eq{fill:var(--panel);stroke:var(--flow);stroke-width:2}
+.pid .eq.amb{stroke:var(--alarm)}
+.pid .tag circle{fill:var(--ink);stroke:var(--steam);stroke-width:1.6}
+.pid .tag line{stroke:var(--steam);stroke-width:1.2}
+.pid .tag text{fill:var(--steam);font:700 13px "Saira Condensed",sans-serif;text-anchor:middle}
+.pid .lbl{fill:var(--muted);font:500 13px Figtree,sans-serif}
+.pid .lbl.b{fill:var(--steam);font:700 15px "Saira Condensed",sans-serif;letter-spacing:.02em}
+.pid a .eq{transition:fill .2s}
+.pid a:hover .eq,.pid a:focus .eq{fill:#11505f}
+.pid .blade{transform-origin:center;transform-box:fill-box;animation:spin 3.5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pid .led{animation:blink 2.4s steps(1) infinite}
+@keyframes blink{50%{opacity:.25}}
+
+/* ---------- sections ---------- */
+section.block{padding:96px 0 40px}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:34px;flex-wrap:wrap}
+.head h2{font:700 clamp(36px,4.4vw,58px)/1 "Saira Condensed",sans-serif;margin:0}
+.head p{color:var(--muted);margin:0;max-width:34em}
+
+/* engineering: faceplates */
+.plates{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.plate{grid-column:span 3;position:relative;background:linear-gradient(180deg,#0e3a48,var(--panel));border:1px solid var(--edge);border-radius:var(--r-lg);padding:24px;display:flex;flex-direction:column;gap:14px;min-height:250px}
+.plate.big{grid-column:span 3;min-height:300px}
+.plate .top{display:flex;gap:16px;align-items:center}
+.plate img,.tile img{width:64px;height:64px;border-radius:16px;background:var(--ink);box-shadow:0 6px 18px -6px rgba(0,0,0,.6)}
+.plate.big img{width:80px;height:80px;border-radius:20px}
+.plate h3{font:700 26px/1.05 "Saira Condensed",sans-serif;margin:0;overflow-wrap:break-word;hyphens:auto;padding-right:52px}
+.plate img,.tile img{flex:none}
+.plate.big h3{font-size:32px}
+.plate .isa{position:absolute;top:18px;right:20px;width:48px;height:48px;border:1.6px solid var(--muted);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font:700 13px/1 "Saira Condensed",sans-serif;color:var(--muted)}
+.plate .isa::after{content:"";position:absolute;left:3px;right:3px;top:50%;border-top:1.2px solid var(--muted)}
+.plate .isa b{font-weight:500}
+.plate p{margin:0;color:var(--muted);font-size:16px}
+.plate ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.plate li{font-size:13.5px;font-weight:600;color:var(--steam);background:rgba(63,224,208,.09);border:1px solid rgba(63,224,208,.25);padding:4px 10px;border-radius:999px}
+.plate .go{margin-top:auto}
+
+.store{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:600 15px Figtree,system-ui,sans-serif;color:var(--ink);background:var(--steam);padding:9px 16px;border-radius:999px}
+.store:hover{background:var(--flow)}
+.store svg{width:16px;height:16px}
+.store.test{background:transparent;color:var(--alarm);border:1px solid rgba(255,181,71,.55)}
+.store.test:hover{background:rgba(255,181,71,.12)}
+
+/* status chips */
+.state{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--flow)}
+.state::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.state.early{color:var(--alarm)}
+
+/* home screen + games tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.tiles.three{grid-template-columns:repeat(3,1fr)}
+.games .tiles{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.tile{background:var(--panel);border:1px solid var(--edge);border-radius:var(--r-sm);padding:20px;display:flex;flex-direction:column;gap:12px}
+.tile .top{display:flex;gap:14px;align-items:center}
+.tile h3{font:700 22px/1.05 "Saira Condensed",sans-serif;margin:0}
+.tile p{margin:0;color:var(--muted);font-size:15.5px}
+.tile .go{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* games get a playful band */
+.games{background:linear-gradient(180deg,transparent,rgba(255,181,71,.05) 30%,transparent);}
+.games .tile{border-radius:var(--r-lg)}
+
+/* tester band */
+.test-band{margin:80px 0 0;border:1px solid rgba(255,181,71,.4);border-radius:var(--r-lg);padding:30px 32px;display:grid;grid-template-columns:1fr auto;gap:20px 30px;align-items:center;background:
+  repeating-linear-gradient(135deg,rgba(255,181,71,.07) 0 14px,transparent 14px 28px)}
+.test-band h2{font:700 34px/1.05 "Saira Condensed",sans-serif;margin:0 0 6px}
+.test-band p{margin:0;color:var(--muted)}
+.test-band ol{margin:10px 0 0;padding-left:20px;color:var(--steam)}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.about p{color:var(--muted);margin:0 0 16px;max-width:34em}
+.about p:first-child{color:var(--steam);font-size:20px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--edge);border:1px solid var(--edge);border-radius:var(--r-lg);overflow:hidden}
+.facts div{background:var(--ink);padding:22px}
+.facts strong{display:block;font:800 46px/1 "Saira Condensed",sans-serif;color:var(--flow)}
+.facts span{color:var(--muted);font-size:15px}
+
+/* footer */
+footer{margin-top:96px;border-top:1px solid rgba(63,224,208,.12);padding:48px 0 60px;color:var(--muted);font-size:15px}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+footer h3{font:700 18px "Saira Condensed",sans-serif;color:var(--steam);margin:0 0 12px;letter-spacing:.02em}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{color:var(--muted)}
+footer a:hover{color:var(--steam)}
+
+html:not([lang=tr]) [data-tr]{display:none!important}
+html[lang=tr] [data-en]{display:none!important}
+
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:48px}
+  .pid{max-width:640px;margin:0 auto}
+  .plates{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .plate,.plate.big{grid-column:span 1}
+  .about{grid-template-columns:1fr}
+  .tiles.three{grid-template-columns:1fr 1fr}
+  footer .wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .nav{display:none}
+  .lang{margin-left:auto}
+  .plates{grid-template-columns:minmax(0,1fr)}
+  .tiles.three{grid-template-columns:1fr}
+  .test-band{grid-template-columns:1fr;padding:24px}
+  .plate{padding:20px}
+  .plate .isa{display:none}
+  .plate h3{padding-right:0}
+  .plate.big h3,.plate h3{font-size:25px}
+  .plate.big img,.plate img{width:56px;height:56px;border-radius:14px}
+  footer .wrap{grid-template-columns:1fr}
+  section.block{padding-top:72px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Maybars Mühendislik Çözümleri, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#3fe0d0" stroke-width="2.4"/><path d="M8 21V11l8 7 8-7v10" fill="none" stroke="#e8f3f2" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      Maybars
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#engineering"><span data-en>Engineering</span><span data-tr>Mühendislik</span></a>
+      <a href="#home-screen"><span data-en>Home screen</span><span data-tr>Ana ekran</span></a>
+      <a href="#games"><span data-en>Games</span><span data-tr>Oyunlar</span></a>
+      <a href="#contact"><span data-en>Contact</span><span data-tr>İletişim</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="tr" aria-pressed="false">TR</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>
+        <span class="line" data-en>Built on</span><span class="line" data-tr>Fabrika</span>
+        <span class="line" data-en>the plant</span><span class="line" data-tr>sahasında</span>
+        <span class="line" data-en>floor.</span><span class="line" data-tr>doğdu.</span>
+      </h1>
+      <p class="lead" data-en>Engineering calculators for compressors, turbines, orifices and cables, written by an electrical and automation engineer who uses them at work. Plus a glassy home screen, a photo memories app and a handful of puzzle games.</p>
+      <p class="lead" data-tr>Kompresör, türbin, orifis ve kablo hesapları için mühendislik uygulamaları. Hepsini sahada her gün kullanan bir elektrik ve otomasyon mühendisi yazdı. Yanında cam görünümlü bir ana ekran, bir fotoğraf anıları uygulaması ve bulmaca oyunları.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://play.google.com/store/apps/developer?id=Maybars+M%C3%BChendislik+%C3%87%C3%B6z%C3%BCmleri">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.8v18.4c0 .4.4.6.7.4l10.6-9.2a.6.6 0 0 0 0-.8L4.7 2.4c-.3-.2-.7 0-.7.4Zm12.6 7.1 2.9 1.7c.5.3.5 1 0 1.2l-2.9 1.7-2.4-2.3 2.4-2.3Z"/></svg>
+          <span data-en>See all on Google Play</span><span data-tr>Hepsi Google Play'de</span>
+        </a>
+        <a class="btn ghost" href="#engineering"><span data-en>Browse the apps</span><span data-tr>Uygulamalara göz at</span></a>
+      </div>
+    </div>
+
+    <!-- P&ID: every symbol is one of the apps -->
+    <svg class="pid" viewBox="0 0 640 520" role="img" aria-labelledby="pidT">
+      <title id="pidT">Process diagram where each piece of equipment is one of the apps: compressor, turbine, orifice plate, cable and a phone screen.</title>
+      <!-- pipes -->
+      <path class="pipe" d="M30 110H150 M250 110H330V230 M330 330V410H420 M520 410H610 M150 290H250 M90 290H150 M410 260H520V170H590"/>
+      <path class="flow" d="M30 110H150"/>
+      <path class="flow hot" d="M250 110H330V230"/>
+      <path class="flow hot slow" d="M330 330V410H420"/>
+      <path class="flow" d="M520 410H610"/>
+      <path class="flow slow" d="M90 290H250"/>
+      <path class="flow" d="M410 260H520V170H590"/>
+
+      <!-- compressor = Turbocompressor System -->
+      <a href="https://play.google.com/store/apps/details?id=com.turbokomp.app" aria-label="Turbocompressor System on Google Play">
+        <path class="eq" d="M150 70 250 90V130L150 150Z"/>
+        <g class="tag" transform="translate(200 40)"><circle r="20"/><line x1="-20" x2="20"/><text y="-4">K</text><text y="14">101</text></g>
+        <text class="lbl b" x="150" y="178">TURBOCOMPRESSOR</text>
+      </a>
+
+      <!-- steam turbine (spinning) -->
+      <g>
+        <circle class="eq amb" cx="330" cy="280" r="50"/>
+        <g class="blade"><path d="M330 240v80M290 280h80M302 252l56 56M358 252l-56 56" stroke="#ffb547" stroke-width="3" stroke-linecap="round"/></g>
+        <circle cx="330" cy="280" r="9" fill="#ffb547"/>
+        <text class="lbl" x="392" y="236">steam</text>
+      </g>
+
+      <!-- orifice plate = Orifice Flow Calculator -->
+      <a href="https://play.google.com/store/apps/details?id=com.lutfi.orificeflowcalcu" aria-label="Orifice Flow Calculator on Google Play">
+        <rect class="eq" x="196" y="262" width="8" height="56" rx="2"/>
+        <path d="M188 272h24M188 308h24" stroke="#3fe0d0" stroke-width="2"/>
+        <g class="tag" transform="translate(200 220)"><circle r="20"/><line x1="-20" x2="20"/><text y="-4">FE</text><text y="14">201</text></g>
+        <text class="lbl b" x="146" y="346">ORIFICE</text>
+      </a>
+
+      <!-- cable / MCC = Cable Sizing Pro -->
+      <a href="https://play.google.com/store/apps/details?id=com.lutfi.cablesizing" aria-label="Cable Sizing Pro on Google Play">
+        <rect class="eq" x="420" y="370" width="100" height="80" rx="8"/>
+        <path d="M440 392h60M440 410h60M440 428h40" stroke="#3fe0d0" stroke-width="2.2" stroke-linecap="round"/>
+        <circle class="led" cx="505" cy="430" r="4" fill="#3fe0d0"/>
+        <g class="tag" transform="translate(470 490)"><circle r="20"/><line x1="-20" x2="20"/><text y="-4">EC</text><text y="14">301</text></g>
+        <text class="lbl b" x="536" y="396">CABLE</text>
+      </a>
+
+      <!-- control panel = Engineering Tools -->
+      <a href="https://play.google.com/store/apps/details?id=com.engtool.app" aria-label="Engineering Tools on Google Play">
+        <rect class="eq" x="30" y="370" width="150" height="96" rx="10"/>
+        <path d="M48 440l22-26 18 14 24-34 22 18 24-24" fill="none" stroke="#3fe0d0" stroke-width="2.4" stroke-linejoin="round"/>
+        <text class="lbl b" x="30" y="492">ENGINEERING TOOLS</text>
+      </a>
+
+      <!-- phone = Glass Home -->
+      <a href="#home-screen" aria-label="Home screen apps">
+        <rect class="eq" x="560" y="80" width="64" height="118" rx="14"/>
+        <g fill="#3fe0d0" opacity=".85"><rect x="572" y="98" width="16" height="16" rx="5"/><rect x="596" y="98" width="16" height="16" rx="5"/><rect x="572" y="122" width="16" height="16" rx="5"/><rect x="596" y="122" width="16" height="16" rx="5" fill="#ffb547"/><rect x="572" y="146" width="16" height="16" rx="5"/><rect x="596" y="146" width="16" height="16" rx="5"/></g>
+        <text class="lbl b" x="556" y="226">GLASS HOME</text>
+      </a>
+    </svg>
+  </div>
+</section>
+
+<!-- ================= ENGINEERING ================= -->
+<section class="block" id="engineering">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-en>Engineering apps</h2><h2 data-tr>Mühendislik uygulamaları</h2>
+      <p data-en>Calculations that normally live in spreadsheets, on your phone. All four are on Google Play.</p>
+      <p data-tr>Normalde Excel'de duran hesaplar artık telefonunda. Dördü de Google Play'de.</p>
+    </div>
+
+    <div class="plates">
+      <article class="plate big">
+        <div class="isa" aria-hidden="true"><span>K</span><b>101</b></div>
+        <div class="top"><img src="https://play-lh.googleusercontent.com/BmX1WdFk4aCZcIDx1m2HlhIv7sXctYqa35mOPhwf2PNPIzW9WNa0cpvDzKzKJ0KbAaN8ROmvay3VU_G5P-g7dJw=w160-h160-rw" alt="" width="80" height="80" loading="lazy"><div><span class="state" data-en>On Google Play</span><span class="state" data-tr>Google Play'de</span><h3>Turbocompressor System</h3></div></div>
+        <p data-en>Multi-stage centrifugal compressor and steam turbine thermodynamics: stage by stage pressure, temperature, power and efficiency.</p>
+        <p data-tr>Çok kademeli santrifüj kompresör ve buhar türbini termodinamiği: kademe kademe basınç, sıcaklık, güç ve verim.</p>
+        <ul><li data-en>Stage calculations</li><li data-tr>Kademe hesapları</li><li data-en>Steam tables</li><li data-tr>Buhar tabloları</li><li data-en>Reports</li><li data-tr>Raporlar</li></ul>
+        <div class="go"><a class="store" href="https://play.google.com/store/apps/details?id=com.turbokomp.app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.8v18.4c0 .4.4.6.7.4l10.6-9.2a.6.6 0 0 0 0-.8L4.7 2.4c-.3-.2-.7 0-.7.4Z"/></svg>Google Play</a></div>
+      </article>
+
+      <article class="plate big">
+        <div class="isa" aria-hidden="true"><span>FE</span><b>201</b></div>
+        <div class="top"><img src="https://play-lh.googleusercontent.com/gHuVGMt5dTKzuF5PZ1ab7Q_3_jGB3XR9uzm7YdS3bVsLXz28uch_l6VCDEUZ6BY0p7YxDisKCCV8VSxJhxPUGp4=w160-h160-rw" alt="" width="80" height="80" loading="lazy"><div><span class="state" data-en>On Google Play</span><span class="state" data-tr>Google Play'de</span><h3>Orifice Flow Calculator</h3></div></div>
+        <p data-en>Orifice plate flow and sizing for liquids, gases and steam, from differential pressure to flow rate and back.</p>
+        <p data-tr>Sıvı, gaz ve buhar için orifis plakası debi ve boyut hesabı. Fark basınçtan debiye, debiden fark basınca.</p>
+        <ul><li data-en>Liquid, gas, steam</li><li data-tr>Sıvı, gaz, buhar</li><li data-en>Bore sizing</li><li data-tr>Delik çapı</li><li data-en>Saved records</li><li data-tr>Kayıtlar</li></ul>
+        <div class="go"><a class="store" href="https://play.google.com/store/apps/details?id=com.lutfi.orificeflowcalcu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.8v18.4c0 .4.4.6.7.4l10.6-9.2a.6.6 0 0 0 0-.8L4.7 2.4c-.3-.2-.7 0-.7.4Z"/></svg>Google Play</a></div>
+      </article>
+
+      <article class="plate">
+        <div class="isa" aria-hidden="true"><span>EC</span><b>301</b></div>
+        <div class="top"><img src="https://play-lh.googleusercontent.com/La6tAarMIHxZXYRSgilxxCfgItuPXB-PPYlQbzKfHfAOlM--udRvqD6-PYtZBOHPsx9yiH2eXPtVtkOKeezk=w160-h160-rw" alt="" width="64" height="64" loading="lazy"><div><span class="state" data-en>On Google Play</span><span class="state" data-tr>Google Play'de</span><h3>Cable Sizing Pro</h3></div></div>
+        <p data-en>Low and medium voltage cable sizing with voltage drop, current capacity and a ready-to-share report.</p>
+        <p data-tr>Gerilim düşümü ve akım taşıma kapasitesiyle AG ve OG kablo boyutlandırma, paylaşılabilir rapor.</p>
+        <div class="go"><a class="store" href="https://play.google.com/store/apps/details?id=com.lutfi.cablesizing"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.8v18.4c0 .4.4.6.7.4l10.6-9.2a.6.6 0 0 0 0-.8L4.7 2.4c-.3-.2-.7 0-.7.4Z"/></svg>Google Play</a></div>
+      </article>
+
+      <article class="plate">
+        <div class="isa" aria-hidden="true"><span>UY</span><b>401</b></div>
+        <div class="top"><img src="https://play-lh.googleusercontent.com/GHoPgI3oIXvnPp-g26y7Ph26EbDEkLaKj7vlEbEGZJIDuRPBxnq9LqL8c4xO9peI4Rv0PZiotDpHbsVrhMuGDg=w160-h160-rw" alt="" width="64" height="64" loading="lazy"><div><span class="state" data-en>On Google Play</span><span class="state" data-tr>Google Play'de</span><h3>Engineering Tools</h3></div></div>
+        <p data-en>A toolbox of everyday formulas for process, mechanical and electrical engineers, all in one place.</p>
+        <p data-tr>Proses, makine ve elektrik mühendislerinin her gün kullandığı formüller tek bir yerde.</p>
+        <div class="go"><a class="store" href="https://play.google.com/store/apps/details?id=com.engtool.app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.8v18.4c0 .4.4.6.7.4l10.6-9.2a.6.6 0 0 0 0-.8L4.7 2.4c-.3-.2-.7 0-.7.4Z"/></svg>Google Play</a></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOME SCREEN ================= -->
+<section class="block" id="home-screen">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-en>Home screen and photos</h2><h2 data-tr>Ana ekran ve fotoğraflar</h2>
+      <p data-en>A glass-look launcher with its own lock screen and keyboard, and a gallery that turns your photos into memories. In early access now.</p>
+      <p data-tr>Kendi kilit ekranı ve klavyesi olan cam görünümlü bir ana ekran, fotoğraflarını anılara dönüştüren bir galeri. Şu an erken erişimde.</p>
+    </div>
+    <div class="tiles three">
+      <article class="tile">
+        <div class="top"><img src="https://play-lh.googleusercontent.com/pcsb/AEecphZ67_gqGX7FwG93wF5WM5JAE-affkmMMGHT_YqDYcDJuJF7W1aGCmEhO_eC6pJ4-nPJyBZLm5tLUtHT-Q0a5FpyDgXOMrih=w160-h160-rw" alt="" width="64" height="64" loading="lazy"><h3>Glass Home: Luft</h3></div>
+        <p data-en>The full launcher: frosted glass icons, folders, widgets, lock screen and themes. No ads.</p>
+        <p data-tr>Tam sürüm ana ekran: buzlu cam ikonlar, klasörler, widget'lar, kilit ekranı ve temalar. Reklamsız.</p>
+        <div class="go"><span class="state early" data-en>Early access</span><span class="state early" data-tr>Erken erişim</span><a class="store test" href="#test"><span data-en>Join the test</span><span data-tr>Teste katıl</span></a></div>
+      </article>
+      <article class="tile">
+        <div class="top"><img src="https://play-lh.googleusercontent.com/pcsb/AEecphZY9I3UXn_-pWn82iE8WZ-VBWm3rNZDL5eckYOdFobz9atCSuGAyH7XeQPW90SFrddjq-0WkRvn4d9lExkaAPJZKLG1rA=w160-h160-rw" alt="" width="64" height="64" loading="lazy"><h3>Glass Launcher Luft</h3></div>
+        <p data-en>The same glass home screen, free to use with light ads.</p>
+        <p data-tr>Aynı cam ana ekran, az reklamla ücretsiz.</p>
+        <div class="go"><span class="state early" data-en>Early access</span><span class="state early" data-tr>Erken erişim</span><a class="store test" href="#test"><span data-en>Join the test</span><span data-tr>Teste katıl</span></a></div>
+      </article>
+      <article class="tile">
+        <div class="top"><img src="https://play-lh.googleusercontent.com/pcsb/AEecphZI4kW76bdhX1lyD77CGynoHm6gR14x8uYWIDp_Be0YcbZJLoA3RZwDmJazz9nlz2nKL5AlCgfSPCa0YbdCqElKUOyZOA=w160-h160-rw" alt="" width="64" height="64" loading="lazy"><h3>Luft Memories</h3></div>
+        <p data-en>A gallery with folders, albums and "on this day" memories. Your photos stay on your phone.</p>
+        <p data-tr>Klasörler, albümler ve "bugün geçen yıl" anılarıyla bir galeri. Fotoğrafların telefonunda kalır.</p>
+        <div class="go"><span class="state early" data-en>Early access</span><span class="state early" data-tr>Erken erişim</span><a class="store test" href="#test"><span data-en>Join the test</span><span data-tr>Teste katıl</span></a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GAMES ================= -->
+<section class="block games" id="games">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-en>Games</h2><h2 data-tr>Oyunlar</h2>
+      <p data-en>Short, satisfying puzzles with daily challenges, missions and achievements. Fair ads, rewards you earn.</p>
+      <p data-tr>Günlük bulmacalar, görevler ve başarımlarla kısa, keyifli oyunlar. Abartısız reklam, emekle kazanılan ödüller.</p>
+    </div>
+    <div class="tiles">
+      <article class="tile">
+        <div class="top"><img src="https://play-lh.googleusercontent.com/Kd9Tapb3b_0_8wFv0U8r1KM8xPeiYvX5G3x2YBTibYoGD8vGGjSLcKdU6hpsNTErv5vJXthcdd21uWxoFGiBblg=w160-h160-rw" alt="" width="64" height="64" loading="lazy"><h3>Tractor Master</h3></div>
+        <p data-en>Drive, plough and harvest your way through field missions.</p><p data-tr>Tarla görevlerinde sür, çapala, hasat et.</p>
+        <div class="go"><span class="state" data-en>On Google Play</span><span class="state" data-tr>Google Play'de</span><a class="store" href="https://play.google.com/store/apps/details?id=com.lutfi.tractormaster"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.8v18.4c0 .4.4.6.7.4l10.6-9.2a.6.6 0 0 0 0-.8L4.7 2.4c-.3-.2-.7 0-.7.4Z"/></svg>Google Play</a></div>
+      </article>
+      <article class="tile">
+        <div class="top"><img src="https://play-lh.googleusercontent.com/pcsb/AEecphZUhdvGg5O3tdvMFoLEqThD8aZKvt_NVwp9nQqfnwiXOpA7hHMEwBDgi_mtaWz5JEHR9FD3EdFVjA5xvnfLsc1SuMyxO3WX=w160-h160-rw" alt="" width="64" height="64" loading="lazy"><h3>Block Puzzle: Classic 8x8</h3></div>
+        <p data-en>Drop blocks, clear lines, chain combos.</p><p data-tr>Blokları yerleştir, satırları temizle, kombo yap.</p>
+        <div class="go"><span class="state early" data-en>Early access</span><span class="state early" data-tr>Erken erişim</span><a class="store test" href="#test"><span data-en>Join the test</span><span data-tr>Teste katıl</span></a></div>
+      </article>
+      <article class="tile">
+        <div class="top"><img src="https://play-lh.googleusercontent.com/pcsb/AEecphbHuYCvFJsTqmSNiTonBcVNQWO7D7S6U0dRHcGSisKtLijYIzxw5-EVvd0lWRqEOzLNzURkoiqH2vAce3pncCkwVJ-1-kjd=w160-h160-rw" alt="" width="64" height="64" loading="lazy"><h3>Water Sort: Color Tubes</h3></div>
+        <p data-en>Pour until every tube holds a single color.</p><p data-tr>Her tüpte tek renk kalana kadar dök.</p>
+        <div class="go"><span class="state early" data-en>Early access</span><span class="state early" data-tr>Erken erişim</span><a class="store test" href="#test"><span data-en>Join the test</span><span data-tr>Teste katıl</span></a></div>
+      </article>
+      <article class="tile">
+        <div class="top"><img src="https://play-lh.googleusercontent.com/pcsb/AEecphYXtAfmU5hSnX_7i4OO1fRoMuChy0CXXEnoA7fc0eu5YNQjN45bDk9ZOOy9w9ZO_lOFcKPkCwcnHBRVT0C1EyU9QdFqMhI=w160-h160-rw" alt="" width="64" height="64" loading="lazy"><h3>2048 Classic</h3></div>
+        <p data-en>Swipe, merge and reach 2048 on 3x3, 4x4 or 5x5.</p><p data-tr>Kaydır, birleştir, 3x3, 4x4 ya da 5x5'te 2048'e ulaş.</p>
+        <div class="go"><span class="state early" data-en>Early access</span><span class="state early" data-tr>Erken erişim</span><a class="store test" href="#test"><span data-en>Join the test</span><span data-tr>Teste katıl</span></a></div>
+      </article>
+      <article class="tile">
+        <div class="top"><img src="https://play-lh.googleusercontent.com/oqSp6s8BIk5Zd_M2HlU5MA8bvgpWpvYpwKIVf20UXTBL9ciVFuA90e3ng20UIpPeBUR5VDCiE3SBpt9iA8i52w=w160-h160-rw" alt="" width="64" height="64" loading="lazy"><h3>Archer Master</h3></div>
+        <p data-en>Aim, account for the wind, hit the target.</p><p data-tr>Nişan al, rüzgârı hesaba kat, hedefi vur.</p>
+        <div class="go"><span class="state early" data-en>Early access</span><span class="state early" data-tr>Erken erişim</span><a class="store test" href="#test"><span data-en>Join the test</span><span data-tr>Teste katıl</span></a></div>
+      </article>
+    </div>
+
+    <div class="test-band" id="test">
+      <div>
+        <h2 data-en>Try them before everyone else</h2><h2 data-tr>Herkesten önce dene</h2>
+        <p data-en>Early access apps are open to testers. It takes two steps:</p>
+        <p data-tr>Erken erişimdeki uygulamalar testçilere açık. İki adım yeter:</p>
+        <ol data-en><li>Join the Maybars Testers group with your Google account.</li><li>Open the app on Google Play and tap "Become a tester".</li></ol>
+        <ol data-tr><li>Google hesabınla Maybars Testers grubuna katıl.</li><li>Uygulamayı Google Play'de aç ve "Test kullanıcısı ol"a dokun.</li></ol>
+      </div>
+      <a class="btn primary" href="https://groups.google.com/g/maybars-testers"><span data-en>Join Maybars Testers</span><span data-tr>Maybars Testers'a katıl</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="block" id="about">
+  <div class="wrap about">
+    <div>
+      <p data-en>Maybars is a one-person studio run by an electrical and automation engineer with over a decade in process plants.</p>
+      <p data-tr>Maybars, proses tesislerinde on yılı aşkın deneyimi olan bir elektrik ve otomasyon mühendisinin tek kişilik stüdyosu.</p>
+      <p data-en>The engineering apps started as tools for real jobs on compressors, turbines, flow meters and switchgear. When a calculation was needed again and again, it became an app. The launchers and games are what happens in the evenings.</p>
+      <p data-tr>Mühendislik uygulamaları kompresör, türbin, debimetre ve şalt sahasındaki gerçek işler için yazılmış araçlar olarak başladı. Bir hesap tekrar tekrar lazım olunca uygulama oldu. Ana ekranlar ve oyunlar da akşamların ürünü.</p>
+    </div>
+    <div class="facts">
+      <div><strong>12</strong><span data-en>apps and games</span><span data-tr>uygulama ve oyun</span></div>
+      <div><strong>4</strong><span data-en>engineering tools</span><span data-tr>mühendislik aracı</span></div>
+      <div><strong>2</strong><span data-en>languages, TR and EN</span><span data-tr>dil, TR ve EN</span></div>
+      <div><strong>0</strong><span data-en>personal data sold</span><span data-tr>satılan kişisel veri</span></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div>
+      <h3>Maybars Mühendislik Çözümleri</h3>
+      <p data-en>Questions, bug reports or ideas for a new calculator: write any time.</p>
+      <p data-tr>Soru, hata bildirimi ya da yeni bir hesap fikri için her zaman yazabilirsin.</p>
+      <p><a href="mailto:maybars1206@gmail.com">maybars1206@gmail.com</a></p>
+    </div>
+    <div>
+      <h3 data-en>Privacy</h3><h3 data-tr>Gizlilik</h3>
+      <ul>
+        <li><a href="https://lutfi1206.github.io/glass-launcher-luft-privacy/">Glass Home / Glass Launcher</a></li>
+        <li><a href="https://lutfi1206.github.io/glass-launcher-luft-privacy/luft-memories.html">Luft Memories</a></li>
+        <li><a href="https://lutfi1206.github.io/glass-launcher-luft-privacy/oyunlar.html">Block Puzzle, Water Sort, 2048</a></li>
+        <li><a href="https://lutfi1206.github.io/games-privacy/index.html">Tractor Master, Archer Master</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 data-en>Links</h3><h3 data-tr>Bağlantılar</h3>
+      <ul>
+        <li><a href="https://play.google.com/store/apps/developer?id=Maybars+M%C3%BChendislik+%C3%87%C3%B6z%C3%BCmleri">Google Play</a></li>
+        <li><a href="https://groups.google.com/g/maybars-testers">Maybars Testers</a></li>
+        <li><a href="app-ads.txt">app-ads.txt</a></li>
+      </ul>
+      <p>© 2026 Maybars</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, btns=document.querySelectorAll('.lang button');
+  function set(l){
+    root.lang=l;
+    btns.forEach(function(b){b.setAttribute('aria-pressed', String(b.dataset.lang===l));});
+    try{localStorage.setItem('mb-lang',l);}catch(e){}
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.lang);});});
+  var saved=null; try{saved=localStorage.getItem('mb-lang');}catch(e){}
+  set(saved || ((navigator.language||'').toLowerCase().indexOf('tr')===0 ? 'tr' : 'en'));
+  // an icon that fails to load becomes a lettered tile instead of a broken image
+  document.querySelectorAll('.plate img,.tile img').forEach(function(img){
+    img.addEventListener('error',function(){
+      var name=(img.closest('article').querySelector('h3')||{}).textContent||'?';
+      var d=document.createElement('div');
+      d.textContent=name.trim().charAt(0);
+      d.style.cssText='width:'+img.width+'px;height:'+img.height+'px;border-radius:16px;display:grid;place-items:center;background:#16505f;color:#3fe0d0;font:800 30px "Saira Condensed",sans-serif;flex:none';
+      img.replaceWith(d);
+    },{once:true});
+  });
+})();
+</script>
+</body>
+</html>
